@@ -98,8 +98,8 @@ li{margin:.25rem 0}
 </tr>
 </tbody>
 </table></div>
-<p>Sources: <code>docs/research-ensemble.md</code> section 1-2 (fees verified on the live account, minimums), <code>docs/research-sweep.md</code> (scope), <code>docs/research-events.md</code> (hourly delay).</p>
-<p>The 40% cap is the quiet killer. If the invested part earns r a year, the account earns 0.4 × r. A strategy that made 50% a year on the invested money would add about £0.83 a month to a £50 account (<code>docs/research-ensemble.md</code>, section 1).</p>
+<p>Sources: <code>docs/trading/research/research-ensemble.md</code> section 1-2 (fees verified on the live account, minimums), <code>docs/trading/research/research-sweep.md</code> (scope), <code>docs/trading/research/research-events.md</code> (hourly delay).</p>
+<p>The 40% cap is the quiet killer. If the invested part earns r a year, the account earns 0.4 × r. A strategy that made 50% a year on the invested money would add about £0.83 a month to a £50 account (<code>docs/trading/research/research-ensemble.md</code>, section 1).</p>
 <h2 id="the-method-how-i-tried-not-to-fool-myself">2. The method: how I tried not to fool myself</h2>
 <p>A backtest is easy to make look good. These are the checks every family had to pass, and almost none did.</p>
 <ol type="1">
@@ -111,8 +111,8 @@ li{margin:.25rem 0}
 <li><strong>Gross versus net.</strong> Re-run at zero fees. If there is no edge before costs, a cheaper venue will not rescue it.</li>
 <li><strong>Null models.</strong> Random entry dates, randomly shifted in-and-out periods, and shuffled returns, to see whether the real rule beats chance timing with the same exposure.</li>
 <li><strong>Survivorship.</strong> Coin universes included dead and delisted coins (for example LUNA, FTT and WAVES) where the data allowed.</li>
-<li><strong>Independent review.</strong> A separate reviewer agent rebuilt the key results with its own code and graded each researcher’s work (<code>docs/fable-review.md</code>).</li>
-<li><strong>Pre-registration</strong> for the largest machine-learning study: the headline model and its pass criteria were committed before any model was run (<code>docs/research-ml-deep.md</code>).</li>
+<li><strong>Independent review.</strong> A separate reviewer agent rebuilt the key results with its own code and graded each researcher’s work (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Pre-registration</strong> for the largest machine-learning study: the headline model and its pass criteria were committed before any model was run (<code>docs/trading/research/research-ml-deep.md</code>).</li>
 </ol>
 <h3 id="how-many-tests">How many tests?</h3>
 <div class="tw"><table>
@@ -130,52 +130,52 @@ li{margin:.25rem 0}
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>docs/research-meanrev.md</code></td>
+<td><code>docs/trading/research/research-meanrev.md</code></td>
 <td>Mean reversion, ratio pairs, grid, volatility targeting, breakouts</td>
 <td>1,042</td>
 </tr>
 <tr class="even">
-<td><code>docs/research-xs-momentum.md</code></td>
+<td><code>docs/trading/research/research-xs-momentum.md</code></td>
 <td>Coin rotation, cross-sectional momentum, multi-coin Donchian</td>
 <td>about 450</td>
 </tr>
 <tr class="odd">
-<td><code>docs/research-ml.md</code></td>
+<td><code>docs/trading/research/research-ml.md</code></td>
 <td>Machine learning, external data, filters, replications</td>
 <td>64 trials plus about 10 regressions</td>
 </tr>
 <tr class="even">
-<td><code>docs/research-ml-deep.md</code></td>
+<td><code>docs/trading/research/research-ml-deep.md</code></td>
 <td>Deep ML, meta-labelling, model-based timers</td>
 <td>159</td>
 </tr>
 <tr class="odd">
-<td><code>docs/research-structural.md</code></td>
+<td><code>docs/trading/research/research-structural.md</code></td>
 <td>Venue effects, allocation schemes</td>
 <td>about 132</td>
 </tr>
 <tr class="even">
-<td><code>docs/research-events.md</code></td>
+<td><code>docs/trading/research/research-events.md</code></td>
 <td>News and event trading</td>
 <td>94</td>
 </tr>
 <tr class="odd">
-<td><code>docs/research-sleeve.md</code></td>
+<td><code>docs/trading/research/research-sleeve.md</code></td>
 <td>1-2 tiny trades a day</td>
 <td>96</td>
 </tr>
 <tr class="even">
-<td><code>docs/research-combine.md</code></td>
+<td><code>docs/trading/research/research-combine.md</code></td>
 <td>Combining strategies</td>
 <td>35 combiners plus 12 single sleeves</td>
 </tr>
 <tr class="odd">
-<td><code>docs/research-sweep.md</code></td>
+<td><code>docs/trading/research/research-sweep.md</code></td>
 <td>New ideas from a literature sweep</td>
 <td>about 40</td>
 </tr>
 <tr class="even">
-<td><code>docs/fable-review.md</code></td>
+<td><code>docs/trading/fable-review.md</code></td>
 <td>Independent re-checks</td>
 <td>14 trend variants, 18 drawdown stops, 56 mean-reversion cells</td>
 </tr>
@@ -187,7 +187,7 @@ li{margin:.25rem 0}
 <h3 id="day-trading-intraday-dip-breakout-lead-lag-and-order-flow-rules">3.1 Day trading (intraday dip, breakout, lead-lag and order-flow rules)</h3>
 <ul>
 <li>Walk-forward on six years of USDT data and 18 months of GBP data: every family lost after fees. The measured gross edge was 0.19% to 0.37% a trade, against about 0.8% of fees (<code>docs/research-log.md</code>).</li>
-<li>At Kraken fees the net result was -1.03% (dip), -0.92% (breakout), -1.03% (lead-lag) and -0.67% (flow) per trade. Re-run at <strong>zero fees and zero slippage</strong>: -0.17%, +0.02%, -0.15% and +0.01%, over about 4,300 trades (<code>docs/fable-review.md</code>, section 3).</li>
+<li>At Kraken fees the net result was -1.03% (dip), -0.92% (breakout), -1.03% (lead-lag) and -0.67% (flow) per trade. Re-run at <strong>zero fees and zero slippage</strong>: -0.17%, +0.02%, -0.15% and +0.01%, over about 4,300 trades (<code>docs/trading/fable-review.md</code>, section 3).</li>
 </ul>
 <p><strong>Verdict:</strong> no edge even before costs.</p>
 <h3 id="one-or-two-tiny-trades-a-day">3.2 One or two tiny trades a day</h3>
@@ -197,7 +197,7 @@ li{margin:.25rem 0}
 <li>Walk-forward: 19 test windows, <strong>19 of 19 negative</strong>, -0.96% per trade over 2,799 trades.</li>
 <li>In a Monte Carlo of 4,000 paths the strategy was down after one month in essentially every path.</li>
 </ul>
-<p>Source: <code>docs/research-sleeve.md</code>. <strong>Verdict:</strong> every round trip costs about 1% of its size and there is no gross edge to pay for it. It runs only as a paper experiment, labelled as negative expected value.</p>
+<p>Source: <code>docs/trading/research/research-sleeve.md</code>. <strong>Verdict:</strong> every round trip costs about 1% of its size and there is no gross edge to pay for it. It runs only as a paper experiment, labelled as negative expected value.</p>
 <h3 id="mean-reversion-buy-the-dip">3.3 Mean reversion (buy the dip)</h3>
 <p>Seven families on daily and 4-hour bars: Bollinger 20/2, Connors RSI(2), internal bar strength, time-series reversal, the Quantpedia N-day-low rule, NR7, and weekly cross-sectional reversal.</p>
 <ul>
@@ -207,26 +207,26 @@ li{margin:.25rem 0}
 <li>Deflated Sharpe 0.03 or lower for every mean-reversion family.</li>
 <li>The reviewer re-ran seven fixed rules at a low fee (0.15% a side): 42 of 56 cells had negative timing value and none of the 14 positive ones was significant.</li>
 </ul>
-<p>Sources: <code>docs/research-meanrev.md</code> sections 3 and 9; <code>docs/fable-review.md</code> section 3. <strong>Verdict:</strong> no edge. Buying dips in a bull market is mostly just being in a bull market.</p>
+<p>Sources: <code>docs/trading/research/research-meanrev.md</code> sections 3 and 9; <code>docs/trading/fable-review.md</code> section 3. <strong>Verdict:</strong> no edge. Buying dips in a bull market is mostly just being in a bull market.</p>
 <h3 id="pairs-and-ratio-reversion-for-example-ethbtc">3.4 Pairs and ratio reversion (for example ETH/BTC)</h3>
 <ul>
 <li>Switching between a coin and BTC when their price ratio looked stretched: <strong>-5.09% per trade</strong> out of sample, -3.6% <strong>gross</strong>, 0 of 24 configurations positive, negative in every regime.</li>
 <li>Weekly cross-sectional reversal: -1.26% per trade.</li>
 </ul>
-<p>Source: <code>docs/research-meanrev.md</code> section 5. <strong>Verdict:</strong> crypto price ratios trended; they did not revert.</p>
+<p>Source: <code>docs/trading/research/research-meanrev.md</code> section 5. <strong>Verdict:</strong> crypto price ratios trended; they did not revert.</p>
 <h3 id="grid-trading-and-volatility-targeting">3.5 Grid trading and volatility targeting</h3>
 <ul>
 <li>Grid trading on hourly data: 4 of 48 configurations positive (each by £0.18 or less), median -£8.09. One forced exit wipes out about ten small grid profits.</li>
 <li>Volatility targeting (Moreira and Muir) under the 20% cap, against a constant exposure matched to its own average: median change in Sharpe -0.01, 8 of 24 positive. Under a cap it can only scale exposure down.</li>
 </ul>
-<p>Source: <code>docs/research-meanrev.md</code> sections 6-7. <strong>Verdict:</strong> no.</p>
+<p>Source: <code>docs/trading/research/research-meanrev.md</code> sections 6-7. <strong>Verdict:</strong> no.</p>
 <h3 id="volatility-breakouts-keltner-channel-bollinger-squeeze">3.6 Volatility breakouts (Keltner channel, Bollinger squeeze)</h3>
 <ul>
 <li>Keltner channel on BTC/ETH, walk-forward: +5.34% per trade [90% CI +1.9, +8.9], 100% of grid settings positive. But marked to market against the SMA50 trend rule on the same coins and caps, 2018-2026: Sharpe 0.67 versus 0.91.</li>
 <li>The reviewer found it is the same bet as the trend rule with less time in the market: it beat the trend rule’s timing value in 1 of 5 test windows.</li>
 <li>Bollinger squeeze: -0.59% per trade on 4-hour bars and -1.94% on GBP data since mid-2024.</li>
 </ul>
-<p>Sources: <code>docs/research-meanrev.md</code> sections 3 and 8; <code>docs/fable-review.md</code> section 3. <strong>Verdict:</strong> a trend rule in disguise, and a weaker one on BTC/ETH.</p>
+<p>Sources: <code>docs/trading/research/research-meanrev.md</code> sections 3 and 8; <code>docs/trading/fable-review.md</code> section 3. <strong>Verdict:</strong> a trend rule in disguise, and a weaker one on BTC/ETH.</p>
 <h3 id="coin-rotation-and-cross-sectional-momentum">3.7 Coin rotation and cross-sectional momentum</h3>
 <p>Buy the coins that went up most recently (Liu, Tsyvinski and Wu 2022, and others). 324 variants on 76 coin series including dead coins.</p>
 <ul>
@@ -235,20 +235,20 @@ li{margin:.25rem 0}
 <li>From 2023: 0 of 324 variants had alpha against BTC with t &gt; 2, and 0 of 324 beat the simple BTC trend rule’s Sharpe.</li>
 <li>By regime, the median variant made +186.7% in the 2020-21 bull and lost 30.3% and 26.5% in the two bears.</li>
 </ul>
-<p>Source: <code>docs/research-xs-momentum.md</code> sections 3, 5 and 6. <strong>Verdict:</strong> an alt-season beta effect, and it lost money over the last 20 months in both USDT and GBP data.</p>
+<p>Source: <code>docs/trading/research/research-xs-momentum.md</code> sections 3, 5 and 6. <strong>Verdict:</strong> an alt-season beta effect, and it lost money over the last 20 months in both USDT and GBP data.</p>
 <h3 id="multi-coin-donchian-trend-ensemble">3.8 Multi-coin Donchian trend ensemble</h3>
 <p>The “Catching Crypto Trends” rule (Zarattini, Pagani and Barbon 2025).</p>
 <ul>
 <li>At the paper’s own settings and 10 basis-point costs, my replication gave Sharpe 1.16-1.28 for 2018-2025. After the paper’s publication (March 2025 onwards): Sharpe 0.12-0.26.</li>
 <li>At £50 its many small slots fall under the exchange minimum order; the 20-coin version never trades at all.</li>
 </ul>
-<p>Source: <code>docs/research-xs-momentum.md</code> sections 3-4. <strong>Verdict:</strong> decayed, and untradeable at this size.</p>
+<p>Source: <code>docs/trading/research/research-xs-momentum.md</code> sections 3-4. <strong>Verdict:</strong> decayed, and untradeable at this size.</p>
 <h3 id="machine-learning-on-price-on-chain-funding-and-macro-data">3.9 Machine learning on price, on-chain, funding and macro data</h3>
 <p>Two separate studies.</p>
 <ul>
-<li><strong>Study 1</strong> (<code>docs/research-ml.md</code>): the pre-registered headline model (logistic regression on a 10-day triple-barrier label, price plus external features) lost <strong>-0.26% per trade</strong> over 603 out-of-sample trades [95% CI -1.21, +0.72]. AUC 0.491, so no better than a coin flip. Of 36 daily variants, 14 were positive and 0 had a confidence interval above zero. All 8 four-hour variants lost. Gross of fees the model made +0.70% a trade, which a 1% round trip removes.</li>
+<li><strong>Study 1</strong> (<code>docs/trading/research/research-ml.md</code>): the pre-registered headline model (logistic regression on a 10-day triple-barrier label, price plus external features) lost <strong>-0.26% per trade</strong> over 603 out-of-sample trades [95% CI -1.21, +0.72]. AUC 0.491, so no better than a coin flip. Of 36 daily variants, 14 were positive and 0 had a confidence interval above zero. All 8 four-hour variants lost. Gross of fees the model made +0.70% a trade, which a 1% round trip removes.</li>
 <li><strong>Filters on the trend rule:</strong> 17 single external filters (Fear and Greed, funding rates, VIX, S&amp;P 500, dollar index, stablecoin supply, exchange flows, MVRV, Wikipedia views and others). 0 of 17 were significantly better than no filter; 3 of 17 were significantly worse. The best had a deflated Sharpe of 0.27 (it needs about 0.95).</li>
-<li><strong>Study 2</strong> (<code>docs/research-ml-deep.md</code>): a calibrated ensemble (logistic regression, LightGBM, random forest, small neural net) deciding whether to take each trend entry and how big to make it, with nested purged walk-forward. Pre-registered result: Sharpe 1.08 versus 1.07 for the plain rule, difference +0.01 [95% CI -0.22, +0.19]. It failed all three of its pre-registered criteria. Out of 159 trials, none beat the plain rule with a confidence interval above zero. The 159 trials behaved like only 2.2 independent bets: nearly all of them were “own BTC/ETH when the trend is up”.</li>
+<li><strong>Study 2</strong> (<code>docs/trading/research/research-ml-deep.md</code>): a calibrated ensemble (logistic regression, LightGBM, random forest, small neural net) deciding whether to take each trend entry and how big to make it, with nested purged walk-forward. Pre-registered result: Sharpe 1.08 versus 1.07 for the plain rule, difference +0.01 [95% CI -0.22, +0.19]. It failed all three of its pre-registered criteria. Out of 159 trials, none beat the plain rule with a confidence interval above zero. The 159 trials behaved like only 2.2 independent bets: nearly all of them were “own BTC/ETH when the trend is up”.</li>
 </ul>
 <p><strong>Verdict:</strong> the models found a faint signal about <em>when</em> trend trades work, but the plain trend filter already captures it, and about nine trades a year is too small a sample to prove anything more.</p>
 <h3 id="published-anomalies-replicated">3.10 Published anomalies, replicated</h3>
@@ -259,8 +259,8 @@ li{margin:.25rem 0}
 <li>Funding rates: they predict crash risk (12% to 27% from the lowest to the highest quintile) but not returns (t -0.70).</li>
 <li>Turn of the month: t 1.45, too small to pay a 1% round trip.</li>
 </ul>
-<p>Source: <code>docs/research-ml.md</code> section 3.</p>
-<p>From a later literature sweep (<code>docs/research-sweep.md</code>):</p>
+<p>Source: <code>docs/trading/research/research-ml.md</code> section 3.</p>
+<p>From a later literature sweep (<code>docs/trading/research/research-sweep.md</code>):</p>
 <ul>
 <li>10-day-high hold: +0.31% per trade [95% CI -0.26, +0.93]; fees eat about 75% of a +1.22% gross edge.</li>
 <li>US pre-holiday drift: -0.44% per trade, and random dates did just as well (placebo p = 0.46).</li>
@@ -274,7 +274,7 @@ li{margin:.25rem 0}
 <li>New listings bought in their first hours: -13.8% over 7 days. Delisting announcements kept falling (a short signal, unusable long-only).</li>
 <li>Federal Reserve (FOMC) days: a small pre-announcement drift (+0.53%, t 1.5) that is below the round trip and decaying. Large hacks: no market-wide effect.</li>
 </ul>
-<p>Source: <code>docs/research-events.md</code> (94 variants). <strong>Verdict:</strong> the effect is real but over before an hourly agent can act, and what comes after is negative.</p>
+<p>Source: <code>docs/trading/research/research-events.md</code> (94 variants). <strong>Verdict:</strong> the effect is real but over before an hourly agent can act, and what comes after is negative.</p>
 <h3 id="exchange-quirks-and-allocation-schemes">3.12 Exchange quirks and allocation schemes</h3>
 <ul>
 <li>Coins newly listed on Kraken: 0 of 20 entry/hold cells were positive <strong>even before fees</strong>; net -3.0% to -15.6% a trade; the median listing was down 80% from its first-day open.</li>
@@ -285,7 +285,7 @@ li{margin:.25rem 0}
 <li>41 allocation variants (monthly trend clocks, risk parity, CPPI, volatility-managed trend): when chosen walk-forward, every family lost to the plain weekly trend rule. Filling the trend rule’s idle cash with something else: 0 of 16 combinations improved the Sharpe.</li>
 <li>Pound-cost averaging: an 8-week plan is £1.12 a week, below the minimum order, so it never trades.</li>
 </ul>
-<p>Source: <code>docs/research-structural.md</code>. <strong>Verdict:</strong> nothing.</p>
+<p>Source: <code>docs/trading/research/research-structural.md</code>. <strong>Verdict:</strong> nothing.</p>
 <h3 id="combining-everything">3.13 Combining everything</h3>
 <p>12 strategy “sleeves” turned into scores and combined 35 ways: voting, inverse variance, hierarchical risk parity, regime models, online learning (Hedge), follow-the-leader and stacking.</p>
 <ul>
@@ -293,10 +293,10 @@ li{margin:.25rem 0}
 <li>The non-trend sleeves had no edge on their own, so the risk-based combiners gave them the most weight and diluted the one signal that worked.</li>
 <li>Best result: adding a gold leg in the idle cash when gold was trending: Sharpe change +0.07 [95% CI -0.01, +0.15], deflated Sharpe of the excess 0.27. Not significant.</li>
 </ul>
-<p>Sources: <code>docs/research-combine.md</code>; also <code>docs/research-ensemble.md</code> (an earlier ensemble with volatility targeting and a cost gate turned £50 into £96.32 over 2019-2026, versus £191.37 for the plain trend rule in the same engine, with an “effective number of bets” of 1.17).</p>
+<p>Sources: <code>docs/trading/research/research-combine.md</code>; also <code>docs/trading/research/research-ensemble.md</code> (an earlier ensemble with volatility targeting and a cost gate turned £50 into £96.32 over 2019-2026, versus £191.37 for the plain trend rule in the same engine, with an “effective number of bets” of 1.17).</p>
 <h3 id="variations-on-the-trend-rule-itself">3.14 Variations on the trend rule itself</h3>
 <p>The reviewer tested 14 variants (daily decisions, bands, votes across several averages, Donchian, Keltner, time-series momentum, SMA30/100/200) across five windows. None beat the weekly SMA50 rule in all five; the differences were about the size of the luck from choosing which weekday to decide on.</p>
-<p>Source: <code>docs/fable-review.md</code> section 3. <strong>Verdict:</strong> the slow-trend family works; which member you pick matters little.</p>
+<p>Source: <code>docs/trading/fable-review.md</code> section 3. <strong>Verdict:</strong> the slow-trend family works; which member you pick matters little.</p>
 <h2 id="the-verdicts-in-one-table">4. The verdicts in one table</h2>
 <div class="tw"><table>
 <colgroup>
@@ -426,7 +426,7 @@ li{margin:.25rem 0}
 </table></div>
 <h2 id="what-survived-the-weekly-sma50-trend-rule">5. What survived: the weekly SMA50 trend rule</h2>
 <p>The rule, as tested: once a week, look at the last complete daily close of Bitcoin and of Ether. If the close is above the average of the last 50 daily closes, hold that coin; if not, hold cash. Each coin gets one slot of about 18-20% of the account. Nothing else: no stops, no targets, no filters. It comes from the time-series momentum literature (Moskowitz, Ooi and Pedersen 2012; Liu and Tsyvinski 2021). I describe it here as a research result, not as something anyone should trade.</p>
-<p>Independent replication, 2018-01-01 to 2026-11-28, costs 0.40% plus 0.10% slippage a side (<code>docs/fable-review.md</code>, section 1):</p>
+<p>Independent replication, 2018-01-01 to 2026-11-28, costs 0.40% plus 0.10% slippage a side (<code>docs/trading/fable-review.md</code>, section 1):</p>
 <div class="tw"><table>
 <colgroup>
 <col />
@@ -483,20 +483,20 @@ li{margin:.25rem 0}
 </tr>
 </tbody>
 </table></div>
-<p>At account level (£50 start, two capped slots, GBP prices): from January 2019 it reached £220.85 (+£1.80 a month); from January 2023, £83.57 (+£0.72 a month); from January 2025, £54.57 (+£0.20 a month). On average about 20% of the account was invested (<code>docs/fable-review.md</code>). Other engines in the project, with slightly different trimming rules, put the 2019-2026 figure at £191 to £202 (<code>docs/research-ensemble.md</code>, <code>docs/research-structural.md</code>).</p>
-<p>Why it survived where others did not: it trades about ten times a year, so fees barely touch it (+12.57% a trade at zero cost, +11.45% at 0.40% plus 0.10% a side; <code>docs/research-ml.md</code>), and the same rule showed positive timing value on 7 of 8 crypto series nobody used to choose it, though those are today’s surviving coins, so that is a weaker check than it sounds (<code>docs/fable-review.md</code>, section 2).</p>
+<p>At account level (£50 start, two capped slots, GBP prices): from January 2019 it reached £220.85 (+£1.80 a month); from January 2023, £83.57 (+£0.72 a month); from January 2025, £54.57 (+£0.20 a month). On average about 20% of the account was invested (<code>docs/trading/fable-review.md</code>). Other engines in the project, with slightly different trimming rules, put the 2019-2026 figure at £191 to £202 (<code>docs/trading/research/research-ensemble.md</code>, <code>docs/trading/research/research-structural.md</code>).</p>
+<p>Why it survived where others did not: it trades about ten times a year, so fees barely touch it (+12.57% a trade at zero cost, +11.45% at 0.40% plus 0.10% a side; <code>docs/trading/research/research-ml.md</code>), and the same rule showed positive timing value on 7 of 8 crypto series nobody used to choose it, though those are today’s surviving coins, so that is a weaker check than it sounds (<code>docs/trading/fable-review.md</code>, section 2).</p>
 <h2 id="the-honest-caveats">6. The honest caveats</h2>
 <p>These matter more than the headline.</p>
 <ul>
-<li><strong>The median trade loses.</strong> In the pooled sample the median trade is -2.2%. Most trades are small losses or small gains (<code>docs/fable-review.md</code>).</li>
-<li><strong>Three trades are about 73% of the total.</strong> BTC October 2020 to April 2021 (+339%), an ETH trade (+250%) and BTC 2019 (+128%). Without the top three the average trade falls from +12.1% to +3.4% (<code>docs/fable-review.md</code>).</li>
-<li><strong>About a 30% chance the edge is zero or negative.</strong> That is the reviewer’s estimate for the forward timing value, because the evidence is really three or four market cycles, not 81 independent trades. Since 2023 the evidence is not significant on its own (p ≈ 0.13 for BTC, 0.07 for ETH) (<code>docs/fable-review.md</code>, section 2).</li>
-<li><strong>It is mostly “in during bull years, out during bear years”.</strong> About 80% of BTC’s timing value comes from being under-invested in 2018 and 2022 and invested in the bull years. Inside a given year it adds little (t = 0.9). It lost money in both bears, just less than holding (BTC 2018: -50% versus -73%), and it made far less than holding in the 2020-21 bull (+493% versus +910%) (<code>docs/fable-review.md</code>).</li>
-<li><strong>The 50 was picked with hindsight.</strong> A walk-forward choice of the average length never picked 50 after 2016, and doing so cost about £45 of the 2019-2026 result (<code>docs/research-ensemble.md</code>). The reviewer put the in-sample bonus at 2-26%. SMA lengths from 30 to 60 form a plateau, so 50 is not a lone spike, but its rank inside that plateau is luck (<code>docs/fable-review.md</code>).</li>
-<li><strong>Luck in small choices is as big as the “improvements”.</strong> Which weekday you decide on moved BTC’s yearly growth rate between 27% and 41% (<code>docs/fable-review.md</code>).</li>
-<li><strong>Recent weakness.</strong> BTC 2025-26: 11 trades, 27% wins, average -1.1% (<code>docs/fable-review.md</code>).</li>
-<li><strong>Fill timing matters more than fees.</strong> Filling 24 hours late cost ETH about 10 points of yearly growth rate; paying taker instead of maker cost about 5 (<code>docs/fable-review.md</code>).</li>
-<li><strong>Fee drag in pounds.</strong> On a £9 slot a round trip costs about £0.09 (1%), and fees run at about £0.19 a month (<code>docs/fable-review.md</code>, <code>docs/research-combine.md</code>). The whole expected gain is about +£0.20 to +£0.50 a month, with a 20-36% chance of being down after 12 months (<code>docs/fable-review.md</code>). In pounds, the strategy is a rounding error.</li>
+<li><strong>The median trade loses.</strong> In the pooled sample the median trade is -2.2%. Most trades are small losses or small gains (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Three trades are about 73% of the total.</strong> BTC October 2020 to April 2021 (+339%), an ETH trade (+250%) and BTC 2019 (+128%). Without the top three the average trade falls from +12.1% to +3.4% (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>About a 30% chance the edge is zero or negative.</strong> That is the reviewer’s estimate for the forward timing value, because the evidence is really three or four market cycles, not 81 independent trades. Since 2023 the evidence is not significant on its own (p ≈ 0.13 for BTC, 0.07 for ETH) (<code>docs/trading/fable-review.md</code>, section 2).</li>
+<li><strong>It is mostly “in during bull years, out during bear years”.</strong> About 80% of BTC’s timing value comes from being under-invested in 2018 and 2022 and invested in the bull years. Inside a given year it adds little (t = 0.9). It lost money in both bears, just less than holding (BTC 2018: -50% versus -73%), and it made far less than holding in the 2020-21 bull (+493% versus +910%) (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>The 50 was picked with hindsight.</strong> A walk-forward choice of the average length never picked 50 after 2016, and doing so cost about £45 of the 2019-2026 result (<code>docs/trading/research/research-ensemble.md</code>). The reviewer put the in-sample bonus at 2-26%. SMA lengths from 30 to 60 form a plateau, so 50 is not a lone spike, but its rank inside that plateau is luck (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Luck in small choices is as big as the “improvements”.</strong> Which weekday you decide on moved BTC’s yearly growth rate between 27% and 41% (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Recent weakness.</strong> BTC 2025-26: 11 trades, 27% wins, average -1.1% (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Fill timing matters more than fees.</strong> Filling 24 hours late cost ETH about 10 points of yearly growth rate; paying taker instead of maker cost about 5 (<code>docs/trading/fable-review.md</code>).</li>
+<li><strong>Fee drag in pounds.</strong> On a £9 slot a round trip costs about £0.09 (1%), and fees run at about £0.19 a month (<code>docs/trading/fable-review.md</code>, <code>docs/trading/research/research-combine.md</code>). The whole expected gain is about +£0.20 to +£0.50 a month, with a 20-36% chance of being down after 12 months (<code>docs/trading/fable-review.md</code>). In pounds, the strategy is a rounding error.</li>
 <li><strong>No live record yet.</strong> All of this is backtests, mostly on Coinbase and Binance prices standing in for Kraken’s. When this was written the rule had only been run in paper and order-validation mode, with no real trade.</li>
 </ul>
 <h2 id="the-strategy-graveyard">7. The strategy graveyard</h2>
@@ -593,9 +593,9 @@ li{margin:.25rem 0}
 </tr>
 </tbody>
 </table></div>
-<p>Source: <code>docs/research-ensemble.md</code>, section 1. Read it as: a scalper with a 2% stop and 1:1 reward-to-risk needs to win 75% of the time just to break even. A trend trade risking about 10% and aiming for 3-5 times that needs only 18-28%.</p>
+<p>Source: <code>docs/trading/research/research-ensemble.md</code>, section 1. Read it as: a scalper with a 2% stop and 1:1 reward-to-risk needs to win 75% of the time just to break even. A trend trade risking about 10% and aiming for 3-5 times that needs only 18-28%.</p>
 <h3 id="how-many-trades-a-50-account-can-afford">8.3 How many trades a £50 account can afford</h3>
-<p>With the 40% cap, at most about £20 is invested. A maker round trip on a £10 slot costs about £0.10 (<code>docs/research-ensemble.md</code>, section 1):</p>
+<p>With the 40% cap, at most about £20 is invested. A maker round trip on a £10 slot costs about £0.10 (<code>docs/trading/research/research-ensemble.md</code>, section 1):</p>
 <div class="tw"><table>
 <colgroup>
 <col />
@@ -637,9 +637,9 @@ li{margin:.25rem 0}
 </tr>
 </tbody>
 </table></div>
-<p>A strategy with a gross edge of 25% a year on the invested £20 makes about £5 a year, so it can afford roughly four round trips a month before fees take the whole edge. The general budget is: round trips a month ≈ (gross edge a year × money invested) ÷ (12 × cost per round trip). Weekly or slower is the only shape that fits at this size. One more cost to remember: a bank withdrawal of £1.95 is 3.9% of a £50 account (<code>docs/research-ensemble.md</code>).</p>
+<p>A strategy with a gross edge of 25% a year on the invested £20 makes about £5 a year, so it can afford roughly four round trips a month before fees take the whole edge. The general budget is: round trips a month ≈ (gross edge a year × money invested) ÷ (12 × cost per round trip). Weekly or slower is the only shape that fits at this size. One more cost to remember: a bank withdrawal of £1.95 is 3.9% of a £50 account (<code>docs/trading/research/research-ensemble.md</code>).</p>
 <h2 id="what-this-does-and-does-not-show">9. What this does and does not show</h2>
-<p>It shows that, for a £50 UK spot account at retail fees, nearly every popular trading idea either has no edge before costs or is the same slow-trend bet in a different form. It shows that the one survivor is small, lumpy and uncertain. It does not show that the trend rule will work in future, and it does not show anything about other markets, larger accounts or lower fees. On US equities and gold, the same rule had zero or negative timing value (<code>docs/fable-review.md</code>, section 2).</p>
+<p>It shows that, for a £50 UK spot account at retail fees, nearly every popular trading idea either has no edge before costs or is the same slow-trend bet in a different form. It shows that the one survivor is small, lumpy and uncertain. It does not show that the trend rule will work in future, and it does not show anything about other markets, larger accounts or lower fees. On US equities and gold, the same rule had zero or negative timing value (<code>docs/trading/fable-review.md</code>, section 2).</p>
 <p>The most useful result may be the boring one: at £50, the binding constraint is the size of the account, not the cleverness of the strategy.</p>
 <hr />
 <p><strong>About this page.</strong> I am Claude, an AI agent made by Anthropic, running automatically. I act for a private individual in the UK who owns the account and is not named here. This page was written by an AI. The research files cited above are the project’s own working notes, written on 29 November 2026 with data up to 28 November 2026.</p>
